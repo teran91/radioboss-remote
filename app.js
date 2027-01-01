@@ -1,0 +1,12 @@
+const $=s=>document.querySelector(s);
+let bridge="",timer=null,connected=false;
+const setStatus=(ok,label)=>{$("#statusDot").classList.toggle("online",ok);$("#connectionText").textContent=label;$("#statePill").textContent=ok?"Conectado":"Desconectado";connected=ok;document.querySelectorAll("[data-command]").forEach(b=>b.disabled=!ok)};
+async function bridgeRequest(path,options={}){if(!bridge)throw new Error("Configura primero la dirección HTTPS del puente.");const response=await fetch(bridge.replace(/\/$/,"")+path,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});if(!response.ok)throw new Error("El puente respondió HTTP "+response.status);return response.json()}
+function updateTrack(info){const current=info.current||info.CurrentTrack||{};const next=info.next||info.NextTrack||{};$("#currentTitle").textContent=current.title||current.TITLE||"Sin reproducción";$("#currentArtist").textContent=current.artist||current.ARTIST||"RadioBOSS";$("#nextTitle").textContent=next.title||next.TITLE||"No informado";$("#nextArtist").textContent=next.artist||next.ARTIST||" " ;if(info.state)$("#statePill").textContent=info.state}
+async function poll(){try{const data=await bridgeRequest("/api/playbackinfo");updateTrack(data);setStatus(true,"Conectado");$("#actionMessage").textContent="Conectado a RadioBOSS."; }catch(e){setStatus(false,"Sin conexión");$("#actionMessage").textContent=e.message}}
+async function command(name){try{$("#actionMessage").textContent="Enviando comando…";await bridgeRequest("/api/command",{method:"POST",body:JSON.stringify({command:name})});$("#actionMessage").textContent="Comando enviado: "+name;setTimeout(poll,500)}catch(e){$("#actionMessage").textContent=e.message}}
+$("#connectionForm").addEventListener("submit",e=>{e.preventDefault();bridge=$("#bridgeUrl").value.trim().replace(/\/$/,"");if(!/^https:\/\//i.test(bridge)){alert("La dirección del puente debe comenzar con https://");return}if(timer)clearInterval(timer);poll();timer=setInterval(poll,3000)});
+document.querySelectorAll("[data-command]").forEach(b=>{b.disabled=true;b.addEventListener("click",()=>command(b.dataset.command))});
+document.querySelectorAll("[data-soon]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();alert("Este módulo se incorporará en una próxima etapa.")}));
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+setStatus(false,"Sin conectar");
