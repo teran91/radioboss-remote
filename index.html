@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10151d">
+  <meta name="description" content="Control remoto privado para RadioBOSS 6.x">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Radio Proyección Remote</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">RP</span><div><strong>RADIO PROYECCIÓN</strong><small>REMOTE CONTROL</small></div></div>
+    <div class="connection"><span id="statusDot" class="dot"></span><span id="connectionText">Sin conectar</span></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">RADIOBOSS 6 · CONTROL REMOTO</div>
+      <h1>Tu radio,<br><span>en tus manos.</span></h1>
+      <p>Panel privado de operación mediante tu red ZeroTier.</p>
+    </section>
+    <section class="player panel">
+      <div class="section-head"><div><span class="eyebrow">AL AIRE</span><h2>Reproducción</h2></div><span id="statePill" class="pill">Desconectado</span></div>
+      <div class="track"><div class="cover">♫</div><div class="track-meta"><small>SONANDO AHORA</small><h3 id="currentTitle">Esperando conexión</h3><p id="currentArtist">RadioBOSS no conectado</p></div></div>
+      <div class="progress"><div id="progressFill"></div></div><div class="time-row"><span id="elapsed">--:--</span><span id="duration">--:--</span></div>
+      <div class="transport">
+        <button class="control secondary" data-command="previous" aria-label="Anterior">|◀</button>
+        <button class="control primary" data-command="pause" aria-label="Pausa">Ⅱ</button>
+        <button class="control secondary" data-command="play" aria-label="Reproducir">▶</button>
+        <button class="control secondary" data-command="next" aria-label="Siguiente">▶|</button>
+        <button class="control danger" data-command="stop" aria-label="Detener">■</button>
+      </div>
+      <p class="hint" id="actionMessage">Conecta el panel para habilitar los controles.</p>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><span class="eyebrow">PRÓXIMA EN PLAYLIST</span><h2>Siguiente canción</h2></div></div>
+      <div class="next-track"><span class="next-icon">♫</span><div><strong id="nextTitle">—</strong><small id="nextArtist">Sin información</small></div></div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><span class="eyebrow">CONFIGURACIÓN</span><h2>Conexión</h2></div></div>
+      <form id="connectionForm">
+        <label>Dirección HTTPS del puente local<input id="bridgeUrl" type="url" placeholder="https://192.168.192.79:9443" autocomplete="url" required></label>
+        <p class="form-note">La PWA necesita un puente HTTPS en el PC de la radio. No conectamos directamente desde GitHub Pages a la API HTTP para evitar bloqueos de seguridad del navegador.</p>
+        <button class="button" type="submit">Guardar y conectar</button>
+      </form>
+    </section>
+    <footer>RADIO PROYECCIÓN 100.1 FM · SIEMPRE CONTIGO <span>RadioBOSS Remote · Primera versión</span></footer>
+  </main>
+  <nav class="bottom-nav"><a class="active" href="#inicio">⌂<small>Inicio</small></a><a href="#playlist" data-soon>☷<small>Playlist</small></a><a href="#eventos" data-soon>▦<small>Eventos</small></a><a href="#ajustes">⚙<small>Ajustes</small></a></nav>
+  <script src="./app.js"></script>
+</body>
+</html>
